@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnimPrep — 12 Principles of Animation Reviewer</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            ink: '#1E293B',
+            slateMuted: '#64748B',
+            brandIndigo: '#4F46E5',
+            brandCoral: '#FF5A5F',
+            brandAmber: '#F59E0B',
+            brandEmerald: '#10B981',
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(30, 41, 59, 0.06), 0 2px 6px -1px rgba(30, 41, 59, 0.03)',
+            cardHover: '0 14px 30px -6px rgba(79, 70, 229, 0.12), 0 4px 12px -2px rgba(30, 41, 59, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base & Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF9F6;
+      color: #1E293B;
+    }
+
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Modal Entrance */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Print Styling for Cheat Sheet */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      header, #section-study, #section-flashcards, #section-quiz, #study-modal, .no-print {
+        display: none !important;
+      }
+      #section-cheatsheet {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-soft {
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-ink antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand & Progress (Mobile Row) -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('study')">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brandIndigo to-indigo-600 flex items-center justify-center shadow-sm text-white shrink-0">
+              <!-- Clapperboard / Animation Frame SVG -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display font-extrabold text-base sm:text-lg tracking-tight text-ink leading-tight">
+                AnimPrep
+              </h1>
+              <p class="text-[11px] font-medium text-slateMuted leading-none">12 Principles of Animation</p>
+            </div>
+          </div>
+
+          <!-- Compact Progress Pill (Visible on Mobile Right) -->
+          <div class="flex md:hidden items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200/70">
+            <span class="w-2 h-2 rounded-full bg-brandEmerald"></span>
+            <span class="text-xs font-semibold text-ink"><span class="reviewed-count">0</span>/12 Reviewed</span>
+          </div>
+        </div>
+
+        <!-- Pill Tab Navigation -->
+        <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-full overflow-x-auto no-scrollbar border border-slate-200/60" aria-label="Main navigation">
+          <button onclick="switchTab('study')" id="tab-study" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            Study Guide
+          </button>
+          <button onclick="switchTab('flashcards')" id="tab-flashcards" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            Flashcards
+          </button>
+          <button onclick="switchTab('quiz')" id="tab-quiz" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Practice Quiz
+          </button>
+          <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="nav-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all whitespace-nowrap flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            Cheat Sheet
+          </button>
+        </nav>
+
+        <!-- Compact Overall Progress (Desktop) -->
+        <div class="hidden md:flex items-center gap-3 bg-slate-50 px-3.5 py-1.5 rounded-full border border-slate-200/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brandEmerald animate-pulse"></span>
+            <span class="text-xs font-semibold text-ink"><span class="reviewed-count">0</span>/12 Reviewed</span>
+          </div>
+          <div class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-brandEmerald rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ============================================================ -->
+    <!-- SECTION 1: STUDY GUIDE (REVIEWER)                            -->
+    <!-- ============================================================ -->
+    <section id="section-study" class="space-y-6">
+      <!-- Hero Intro Banner -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-indigo-50/80 pointer-events-none"></div>
+        <div class="absolute right-20 -bottom-16 w-40 h-40 rounded-full bg-amber-50/80 pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-brandIndigo text-xs font-bold tracking-wide uppercase mb-3">
+              <span>Disney's The Illusion of Life</span>
+              <span class="text-indigo-300">•</span>
+              <span>Ollie Johnston &amp; Frank Thomas</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-ink tracking-tight mb-2.5">
+              Master the 12 Principles of Animation
+            </h2>
+            <p class="text-slateMuted text-sm sm:text-base leading-relaxed">
+              The foundational rules that transform static drawings into believable, living motion. Click any card below to inspect live side-by-side animations, simple explanations, and exam tips.
+            </p>
+          </div>
+          <!-- Search Bar -->
+          <div class="w-full lg:w-80 shrink-0">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input
+                id="study-search"
+                type="text"
+                placeholder="Search principles (e.g. Arcs, Timing)..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-ink placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brandIndigo/30 focus:border-brandIndigo transition"
+                oninput="renderStudyGrid()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="relative z-10 flex flex-wrap items-center gap-2 mt-6 pt-5 border-t border-slate-100">
+          <button onclick="setStudyCategory('All')" data-cat="All" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+            All (12)
+          </button>
+          <button onclick="setStudyCategory('Physics & Motion')" data-cat="Physics & Motion" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+            Physics &amp; Motion (4)
+          </button>
+          <button onclick="setStudyCategory('Timing & Workflow')" data-cat="Timing & Workflow" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+            Timing &amp; Workflow (4)
+          </button>
+          <button onclick="setStudyCategory('Design & Presentation')" data-cat="Design & Presentation" class="cat-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">
+            Design &amp; Presentation (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- 12 Principles Responsive Card Grid -->
+      <div id="study-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="study-empty" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200/80">
+        <p class="text-slateMuted font-medium">No principles matched your search. Try another keyword!</p>
+        <button onclick="resetStudyFilters()" class="mt-3 px-4 py-2 rounded-xl bg-brandIndigo text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 2: INTERACTIVE FLASHCARDS                            -->
+    <!-- ============================================================ -->
+    <section id="section-flashcards" class="hidden max-w-3xl mx-auto space-y-6">
+      <!-- Top Controls & Mastery Bar -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-ink">Interactive Flashcards</h2>
+            <p class="text-xs sm:text-sm text-slateMuted">12 Principles + 4 High-Yield Exam Concepts. Press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono">Space</kbd> to flip, <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono">←</kbd>/<kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono">→</kbd> to navigate.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleFlashcardSwap()" id="btn-swap-sides" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-ink transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+              <span id="swap-label">Term → Def</span>
+            </button>
+            <button onclick="shuffleFlashcards()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-ink transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Shuffle
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Pills & Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <button onclick="setFlashcardFilter('all')" id="fc-filter-all" class="fc-filter-btn px-3 py-1 rounded-full text-xs font-semibold transition">All Cards (16)</button>
+            <button onclick="setFlashcardFilter('review')" id="fc-filter-review" class="fc-filter-btn px-3 py-1 rounded-full text-xs font-semibold transition">Needs Review (<span id="fc-count-review">0</span>)</button>
+            <button onclick="setFlashcardFilter('mastered')" id="fc-filter-mastered" class="fc-filter-btn px-3 py-1 rounded-full text-xs font-semibold transition">Mastered (<span id="fc-count-mastered">0</span>)</button>
+          </div>
+          <button onclick="resetFlashcardProgress()" class="text-xs font-semibold text-slateMuted hover:text-brandCoral transition">
+            Reset Progress
+          </button>
+        </div>
+
+        <!-- Mastery Progress Bar -->
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-semibold text-slateMuted mb-1.5">
+            <span>Deck Mastery</span>
+            <span id="fc-mastery-pct" class="text-brandEmerald">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="fc-mastery-bar" class="h-full bg-brandEmerald rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Flashcard Stage -->
+      <div id="fc-stage">
+        <div class="perspective-1000 w-full h-[340px] sm:h-[360px] cursor-pointer select-none" onclick="flipCurrentCard()">
+          <div id="fc-card-inner" class="flip-card-inner">
+            <!-- Front Face -->
+            <div class="flip-card-face bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-front-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-brandIndigo">Category</span>
+                <span id="fc-card-counter" class="text-xs font-bold text-slateMuted">1 / 16</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p id="fc-front-kicker" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Principle</p>
+                <h3 id="fc-front-text" class="font-display font-extrabold text-2xl sm:text-3xl text-ink leading-snug">
+                  Squash and Stretch
+                </h3>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slateMuted">
+                <span id="fc-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold">Unrated</span>
+                <span class="flex items-center gap-1 font-medium text-brandIndigo">
+                  Click or press Space to flip
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="flip-card-face flip-card-back bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl border border-slate-700 shadow-soft p-6 sm:p-9 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-back-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-indigo-200">Answer</span>
+                <span class="text-xs font-semibold text-slate-400">Back Side</span>
+              </div>
+              <div class="my-auto space-y-4">
+                <p id="fc-back-main" class="text-base sm:text-lg font-medium leading-relaxed text-white">
+                  Definition goes here...
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div class="bg-white/10 rounded-2xl p-3">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Example</p>
+                    <p id="fc-back-example" class="text-xs text-slate-200 leading-relaxed"></p>
+                  </div>
+                  <div class="bg-white/10 rounded-2xl p-3">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Exam Key Rule</p>
+                    <p id="fc-back-rule" class="text-xs text-slate-200 leading-relaxed"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="text-right text-xs text-slate-400">Click or press Space to flip back</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Action Controls -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-5">
+          <!-- Prev / Next -->
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <button onclick="prevFlashcard()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-ink shadow-sm transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              Prev
+            </button>
+            <button onclick="nextFlashcard()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-semibold text-ink shadow-sm transition flex items-center justify-center gap-1.5">
+              Next
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- Self-Assessment Buttons -->
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+            <button onclick="rateFlashcard('review')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-2xl bg-rose-50 hover:bg-brandCoral hover:text-white text-brandCoral border border-rose-200 text-sm font-bold transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Needs Review
+            </button>
+            <button onclick="rateFlashcard('mastered')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-brandEmerald hover:text-white text-brandEmerald border border-emerald-200 text-sm font-bold transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Got It!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Filter State for Flashcards -->
+      <div id="fc-empty" class="hidden bg-white rounded-3xl border border-slate-200/80 p-10 text-center space-y-3">
+        <p class="font-display font-bold text-lg text-ink">No cards in this filter yet!</p>
+        <p class="text-sm text-slateMuted">Switch back to "All Cards" to continue studying.</p>
+        <button onclick="setFlashcardFilter('all')" class="px-5 py-2 rounded-xl bg-brandIndigo text-white text-sm font-semibold hover:bg-indigo-700 transition">
+          Show All Cards
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 3: PRACTICE QUIZ                                     -->
+    <!-- ============================================================ -->
+    <section id="section-quiz" class="hidden max-w-3xl mx-auto">
+      <!-- Pre-Quiz Setup Screen -->
+      <div id="quiz-setup" class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 space-y-6">
+        <div class="text-center max-w-lg mx-auto">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-brandIndigo flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mb-2">Practice Quiz</h2>
+          <p class="text-sm sm:text-base text-slateMuted">
+            Test your knowledge with definition questions, real-world scenarios, and tricky exam distinctions. Questions and options are randomized every run.
+          </p>
+        </div>
+
+        <!-- Quiz Length Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <button onclick="selectQuizLength(5)" id="qlen-5" class="qlen-btn p-4 rounded-2xl border-2 text-left transition">
+            <p class="font-display font-bold text-base text-ink">Quick</p>
+            <p class="text-xs text-slateMuted mt-0.5">5 Questions • ~2 mins</p>
+          </button>
+          <button onclick="selectQuizLength(10)" id="qlen-10" class="qlen-btn p-4 rounded-2xl border-2 text-left transition">
+            <p class="font-display font-bold text-base text-ink">Standard</p>
+            <p class="text-xs text-slateMuted mt-0.5">10 Questions • ~4 mins</p>
+          </button>
+          <button onclick="selectQuizLength(15)" id="qlen-15" class="qlen-btn p-4 rounded-2xl border-2 text-left transition">
+            <p class="font-display font-bold text-base text-ink">Full Mastery</p>
+            <p class="text-xs text-slateMuted mt-0.5">15 Questions • All topics</p>
+          </button>
+        </div>
+
+        <!-- Instant Feedback Toggle -->
+        <div class="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+          <div>
+            <p class="text-sm font-bold text-ink">Instant Feedback Mode</p>
+            <p class="text-xs text-slateMuted">Show the correct answer and explanation immediately after each question.</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="quiz-instant-toggle" class="sr-only peer" checked />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brandIndigo"></div>
+          </label>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 rounded-2xl bg-brandIndigo hover:bg-indigo-700 text-white font-display font-bold text-base shadow-sm transition">
+          Start Practice Quiz
+        </button>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="quiz-active" class="hidden space-y-5">
+        <!-- Top Bar -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2.5">
+            <span class="text-slateMuted">Question <span id="q-current-num" class="text-ink">1</span> of <span id="q-total-num">10</span></span>
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-brandAmber text-xs font-bold">🔥 Streak: <span id="q-streak">0</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-brandEmerald text-xs font-bold">Score: <span id="q-score">0</span></span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="q-progress-bar" class="h-full bg-brandIndigo rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-6">
+          <div>
+            <span id="q-type-badge" class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-brandIndigo text-xs font-bold mb-3">Scenario</span>
+            <h3 id="q-prompt" class="font-display font-bold text-lg sm:text-xl text-ink leading-snug">
+              Question prompt goes here...
+            </h3>
+          </div>
+
+          <!-- Options List -->
+          <div id="q-options" class="space-y-3">
+            <!-- Options injected by JS -->
+          </div>
+
+          <!-- Explanation Box (Instant Feedback) -->
+          <div id="q-explanation-box" class="hidden rounded-2xl p-4 border text-sm leading-relaxed">
+            <p id="q-explanation-title" class="font-bold mb-1"></p>
+            <p id="q-explanation-text" class="text-slate-700"></p>
+          </div>
+
+          <!-- Next Button -->
+          <div class="flex justify-end pt-2">
+            <button id="q-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-2xl bg-brandIndigo hover:bg-indigo-700 text-white font-bold text-sm transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Results Dashboard -->
+      <div id="quiz-results" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-10 text-center">
+          <!-- Animated SVG Percentage Ring -->
+          <div class="relative w-36 h-36 mx-auto mb-5">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#E2E8F0" stroke-width="10" />
+              <circle id="result-ring" cx="60" cy="60" r="52" fill="none" stroke="#4F46E5" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" class="transition-all duration-1000 ease-out" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="result-pct" class="font-display font-extrabold text-3xl text-ink">0%</span>
+              <span id="result-fraction" class="text-xs font-semibold text-slateMuted">0 / 10</span>
+            </div>
+          </div>
+
+          <span id="result-rank-badge" class="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-brandIndigo font-display font-bold text-sm mb-2">
+            Key Animator
+          </span>
+          <h3 id="result-headline" class="font-display font-extrabold text-2xl text-ink mb-2">Great job!</h3>
+          <p id="result-subtext" class="text-sm text-slateMuted max-w-md mx-auto mb-6">Review your breakdown below to lock in any tricky concepts.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="btn-retry-missed" onclick="retryMissedQuestions()" class="hidden px-5 py-2.5 rounded-2xl bg-brandCoral hover:bg-rose-600 text-white font-bold text-sm transition">
+              Retry Missed Questions
+            </button>
+            <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-2xl bg-brandIndigo hover:bg-indigo-700 text-white font-bold text-sm transition">
+              Take New Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Breakdown List -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 space-y-4">
+          <h4 class="font-display font-bold text-lg text-ink">Question Breakdown</h4>
+          <div id="result-breakdown" class="space-y-3">
+            <!-- Breakdown items injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SECTION 4: CHEAT SHEET (QUICK SUMMARY)                       -->
+    <!-- ============================================================ -->
+    <section id="section-cheatsheet" class="hidden space-y-6">
+      <!-- Header Banner -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brandIndigo">Exam-Ready Reference</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">12 Principles Cheat Sheet</h2>
+          <p class="text-sm text-slateMuted mt-1">All 12 principles grouped by category, plus commonly confused pairs and quick memory hooks.</p>
+        </div>
+        <button onclick="window.print()" class="no-print px-5 py-2.5 rounded-2xl bg-ink hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Print Cheat Sheet
+        </button>
+      </div>
+
+      <!-- 3 Categorized Summary Tables -->
+      <div id="cheatsheet-categories" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Commonly Confused Pairs -->
+      <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-6 sm:p-8 print-break-inside-avoid">
+        <h3 class="font-display font-extrabold text-xl text-ink mb-4 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brandCoral"></span>
+          Commonly Confused Pairs (Exam Traps!)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="font-display font-bold text-sm text-brandIndigo mb-2">Follow Through vs. Secondary Action</p>
+            <p class="text-xs text-slate-700 leading-relaxed mb-2"><strong>Follow Through:</strong> Passive physics—loose parts (cape, hair) keep moving <em>because</em> of momentum after the body stops.</p>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Secondary Action:</strong> Deliberate supporting motion (whistling, swinging arms) added to enrich the main action.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="font-display font-bold text-sm text-brandIndigo mb-2">Straight Ahead vs. Pose to Pose</p>
+            <p class="text-xs text-slate-700 leading-relaxed mb-2"><strong>Straight Ahead:</strong> Drawn frame 1 → 2 → 3 sequentially. Spontaneous &amp; fluid (fire, water, explosions).</p>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Pose to Pose:</strong> Draw key frames first, then fill in-betweens. Better timing, composition, and control.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <p class="font-display font-bold text-sm text-brandIndigo mb-2">Timing vs. Slow In &amp; Slow Out</p>
+            <p class="text-xs text-slate-700 leading-relaxed mb-2"><strong>Timing:</strong> The <em>total number of frames</em> for an action (controls overall speed, weight, and emotion).</p>
+            <p class="text-xs text-slate-700 leading-relaxed"><strong>Slow In &amp; Slow Out:</strong> How those frames are <em>spaced</em> (more frames at the start/end for smooth acceleration).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Memory Hook -->
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-3xl p-6 sm:p-8 shadow-soft print-break-inside-avoid">
+        <h3 class="font-display font-extrabold text-lg sm:text-xl mb-2">Quick Memory Hook: "Physics → Rhythm → Charm"</h3>
+        <p class="text-sm text-indigo-100 leading-relaxed">
+          When blanking on an exam, group them mentally into 3 buckets of 4:
+          <strong class="text-white">Physics (4)</strong> = Squash &amp; Stretch, Anticipation, Follow Through, Arcs.
+          <strong class="text-white">Rhythm/Workflow (4)</strong> = Straight Ahead/Pose-to-Pose, Slow In/Out, Secondary Action, Timing.
+          <strong class="text-white">Charm/Design (4)</strong> = Staging, Exaggeration, Solid Drawing, Appeal.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print border-t border-slate-200/80 bg-white/60 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slateMuted">
+      <p><strong>AnimPrep</strong> — Interactive Study Reviewer for Disney's 12 Principles of Animation.</p>
+      <p>Progress is automatically saved in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== STUDY MODAL ==================== -->
+  <div id="study-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/55 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="animate-modal bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] overflow-y-auto flex flex-col">
+      <!-- Modal Header -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-num" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-brandIndigo font-display font-extrabold text-xs">01</span>
+          <span id="modal-cat" class="px-2.5 py-1 rounded-full bg-slate-100 text-slateMuted font-semibold text-xs">Physics &amp; Motion</span>
+        </div>
+        <button onclick="closeStudyModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slateMuted hover:text-ink transition" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6">
+        <div>
+          <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-ink">Squash and Stretch</h3>
+          <p id="modal-tagline" class="text-sm sm:text-base text-slateMuted mt-1">Tagline goes here.</p>
+        </div>
+
+        <!-- Interactive Live Animation Canvas Box -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200/90 p-3 sm:p-4">
+          <div class="relative w-full h-56 sm:h-64 rounded-xl bg-white border border-slate-200/70 overflow-hidden">
+            <canvas id="modal-canvas" class="w-full h-full block"></canvas>
+            <div id="modal-canvas-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-indigo-600/90 text-white text-[11px] font-bold shadow-sm">
+              With Principle
+            </div>
+          </div>
+          <!-- Demo Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+            <button id="modal-toggle-principle" onclick="toggleModalPrinciple()" class="px-3.5 py-2 rounded-xl bg-brandIndigo hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              <span id="modal-toggle-label">Toggle: Without Principle</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="modal-slowmo-btn" onclick="toggleModalSlowMo()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-ink transition">
+                Slow-Mo: OFF
+              </button>
+              <button onclick="replayModalDemo()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-ink transition">
+                ↻ Replay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-bold uppercase tracking-wider text-brandIndigo mb-1.5">In Simple Terms</p>
+            <p id="modal-simple" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+            <p class="text-xs font-bold uppercase tracking-wider text-brandAmber mb-1.5">Real-Life Example</p>
+            <p id="modal-example" class="text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Exam Tip Callout -->
+        <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-brandEmerald text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-0.5">Exam Tip / Key Rule</p>
+            <p id="modal-tip" class="text-sm font-medium text-emerald-950 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer (Prev / Mark Reviewed / Next) -->
+      <div class="sticky bottom-0 bg-white/95 backdrop-blur px-6 py-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="navigateModal(-1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-bold text-ink transition">
+          ← Previous
+        </button>
+        <button id="modal-review-btn" onclick="toggleReviewedFromModal()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          Mark as Reviewed
+        </button>
+        <button onclick="navigateModal(1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-bold text-ink transition">
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-2xl bg-ink text-white text-xs sm:text-sm font-semibold shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Saved!
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. DATA: 12 PRINCIPLES, 16 FLASHCARDS, 15 PRACTICE QUIZ QUESTIONS
+       ========================================================================= */
+    const PRINCIPLES = [
+      {
+        id: 1,
+        num: '01',
+        title: 'Squash and Stretch',
+        category: 'Physics & Motion',
+        tagline: 'Gives objects a sense of weight, flexibility, and elasticity.',
+        simple: 'As an object moves quickly, it stretches along its path; when it hits a surface, it squashes flat. Soft objects (like rubber balls) squash a lot, while hard objects (like bowling balls) barely squash at all.',
+        example: 'A bouncing rubber ball elongates as it falls fast, flattens like a pancake upon hitting the floor, and stretches again as it rebounds.',
+        tip: 'GOLDEN RULE: The object’s total volume must ALWAYS remain constant—if it gets wider when squashing, it must get shorter!',
+        toggleOn: 'With Squash & Stretch',
+        toggleOff: 'Without (Rigid Ball)'
+      },
+      {
+        id: 2,
+        num: '02',
+        title: 'Anticipation',
+        category: 'Physics & Motion',
+        tagline: 'Prepares the audience for a major action so movement feels realistic and readable.',
+        simple: 'Before a character jumps, throws, or runs, they make a smaller opposite movement first. Without anticipation, actions look sudden, stiff, and hard to follow.',
+        example: 'A basketball player bends their knees and lowers their arms before leaping up to dunk, or a golfer pulls the club back before swinging forward.',
+        tip: 'Anticipation usually moves in the OPPOSITE direction of the main action to build energy and direct the viewer’s eye.',
+        toggleOn: 'With Anticipation',
+        toggleOff: 'Without (Instant Jump)'
+      },
+      {
+        id: 3,
+        num: '03',
+        title: 'Staging',
+        category: 'Design & Presentation',
+        tagline: 'Presents an idea so it is completely and unmistakably clear to the viewer.',
+        simple: 'Just like theater directing, staging uses camera angles, lighting, framing, and strong silhouettes to guide the audience’s eyes straight to what matters—eliminating visual clutter.',
+        example: 'A spotlight shining on a single character in a dim room, or posing a character in profile so their silhouette clearly shows them reaching for a key.',
+        tip: 'Focus on ONE clear idea at a time. Good staging ensures the viewer never asks, "Where am I supposed to look?"',
+        toggleOn: 'Clear Staging',
+        toggleOff: 'Cluttered / Messy'
+      },
+      {
+        id: 4,
+        num: '04',
+        title: 'Straight Ahead & Pose to Pose',
+        category: 'Timing & Workflow',
+        tagline: 'Two distinct animation workflows: drawing sequentially vs. planning key poses first.',
+        simple: 'Straight Ahead means drawing frame 1, 2, 3 in order—great for spontaneous, fluid action. Pose to Pose means drawing the main Key Poses first, then filling in the In-Betweens for tight control.',
+        example: 'Use Straight Ahead for flickering fire, splashing water, or wild hair. Use Pose to Pose for character acting, dialogue, and planned jumps.',
+        tip: 'Pose to Pose gives better control over timing and composition; Straight Ahead creates more fluid, unpredictable energy.',
+        toggleOn: 'Pose to Pose (Keys → In-Betweens)',
+        toggleOff: 'Straight Ahead (Fluid Trail)'
+      },
+      {
+        id: 5,
+        num: '05',
+        title: 'Follow Through & Overlapping Action',
+        category: 'Physics & Motion',
+        tagline: 'Nothing stops all at once—loose parts keep moving and body parts move at different rates.',
+        simple: 'Follow Through is when appendages (hair, capes, tails) keep moving after the main body stops. Overlapping Action means different parts of the body start and stop at slightly different times.',
+        example: 'When a superhero skids to a halt, their cape whips forward past their shoulders before gently settling back down.',
+        tip: 'Follow Through = passive momentum after stopping. Overlapping Action = offset timing between connected body parts (also linked to "Drag").',
+        toggleOn: 'With Follow Through',
+        toggleOff: 'Without (Rigid Tail)'
+      },
+      {
+        id: 6,
+        num: '06',
+        title: 'Slow In and Slow Out',
+        category: 'Timing & Workflow',
+        tagline: 'Objects need time to accelerate and decelerate—creating smooth, natural motion.',
+        simple: 'Real-world objects rarely snap instantly to top speed or stop dead. Animators place MORE drawings (frames) near the start and end of an action, and FEWER in the middle.',
+        example: 'A pendulum slows down at the top of its swing, speeds through the bottom, and slows again at the other peak.',
+        tip: 'Also called "Ease In and Ease Out." Linear spacing (equal distance every frame) looks robotic and lifeless.',
+        toggleOn: 'Slow In & Slow Out (Eased)',
+        toggleOff: 'Linear (Robotic)'
+      },
+      {
+        id: 7,
+        num: '07',
+        title: 'Arcs',
+        category: 'Physics & Motion',
+        tagline: 'Most natural living movements follow curved trajectories rather than rigid straight lines.',
+        simple: 'Because human and animal joints rotate like hinges, our limbs, heads, and thrown objects naturally travel along smooth arcs. Straight lines look mechanical.',
+        example: 'A baseball thrown across a field curves in a parabolic arc, and a swinging arm traces a smooth semicircle.',
+        tip: 'Arcs = natural, organic flow. Straight lines = mechanical/robotic motion (unless intentionally animating a machine).',
+        toggleOn: 'Smooth Natural Arc',
+        toggleOff: 'Rigid Straight Zigzag'
+      },
+      {
+        id: 8,
+        num: '08',
+        title: 'Secondary Action',
+        category: 'Timing & Workflow',
+        tagline: 'Smaller supporting actions that enrich the main action without distracting from it.',
+        simple: 'Adding a subtle extra gesture gives a scene more life and personality. The key is that it supports and reinforces the primary action rather than stealing attention.',
+        example: 'A character walking angrily (main action) while clenching their fists and stomping, or a happy walker whistling and bobbing their hat.',
+        tip: 'Don’t confuse with Follow Through! Secondary Action is an intentional extra behavior, not just passive physics.',
+        toggleOn: 'With Secondary Action',
+        toggleOff: 'Main Action Only'
+      },
+      {
+        id: 9,
+        num: '09',
+        title: 'Timing',
+        category: 'Timing & Workflow',
+        tagline: 'The number of frames used for an action controls its speed, weight, and emotion.',
+        simple: 'Timing is how long an action takes. Using more frames makes an action slower and heavier; using fewer frames makes it faster, snappier, and lighter.',
+        example: 'A ping-pong ball bounces quickly (few frames), while a heavy bowling ball drops and settles slowly (more frames).',
+        tip: 'More frames = slower & heavier. Fewer frames = faster & lighter. Timing also communicates mood (e.g., sluggish vs. excited).',
+        toggleOn: 'Light (Fast) vs Heavy (Slow)',
+        toggleOff: 'Same Timing (Identical)'
+      },
+      {
+        id: 10,
+        num: '10',
+        title: 'Exaggeration',
+        category: 'Design & Presentation',
+        tagline: 'Pushing poses and expressions beyond strict realism to make them clearer and more dynamic.',
+        simple: 'Purely realistic animation can look stiff or dull. Exaggeration pushes emotions, silhouettes, and motion further so the audience instantly feels the comedy, shock, or power.',
+        example: 'A cartoon character’s jaw dropping to the floor and eyes popping out in shock, or an archer pulling a bowstring impossibly far back.',
+        tip: 'Disney’s definition: Exaggeration isn’t random distortion—it means presenting a wilder, more extreme version of reality while staying believable.',
+        toggleOn: 'With Exaggeration',
+        toggleOff: 'Subtle / Plain'
+      },
+      {
+        id: 11,
+        num: '11',
+        title: 'Solid Drawing',
+        category: 'Design & Presentation',
+        tagline: 'Giving 2D drawings a believable sense of 3D form, volume, weight, and balance.',
+        simple: 'Even in flat 2D animation, characters should feel like they exist in 3D space with depth, perspective, and anatomy—not like flat paper cutouts.',
+        example: 'Drawing a character’s torso as a 3D cylinder/bean shape that rotates convincingly in perspective rather than a flat rectangle.',
+        tip: 'KEY EXAM TERM: Avoid "Twinning"—perfectly symmetrical, mirrored left-and-right poses that make characters look stiff and flat.',
+        toggleOn: '3D Volume & Perspective',
+        toggleOff: 'Flat 2D Shape'
+      },
+      {
+        id: 12,
+        num: '12',
+        title: 'Appeal',
+        category: 'Design & Presentation',
+        tagline: 'Charisma and strong design that makes the audience genuinely want to watch a character.',
+        simple: 'Appeal is like an actor’s charisma. It comes from clear, readable basic shapes, expressive proportions, and distinct personality—not just being "cute."',
+        example: 'Villains like Scar or Maleficent have massive Appeal because their sharp, angular shapes and bold silhouettes are captivating to watch.',
+        tip: 'EXAM TRAP: Appeal applies to VILLAINS and monsters too—not just cute heroes! Clear shape language (circle, square, triangle) builds appeal.',
+        toggleOn: 'Expressive Shape Appeal',
+        toggleOff: 'Generic Plain Shapes'
+      }
+    ];
+
+    // 16 Flashcards: 12 Principles + 4 High-Yield Bonus Concepts
+    const FLASHCARDS_DATA = [
+      ...PRINCIPLES.map(p => ({
+        id: `p-${p.id}`,
+        term: p.title,
+        category: p.category,
+        definition: `${p.tagline} ${p.simple}`,
+        example: p.example,
+        rule: p.tip
+      })),
+      {
+        id: 'b-1',
+        term: 'Volume Preservation',
+        category: 'Bonus Concept',
+        definition: 'The core rule of Squash and Stretch: an object’s total mass/volume must stay constant as it deforms.',
+        example: 'When a ball squashes 30% shorter on impact, it must expand wider so it doesn’t look like it shrank.',
+        rule: 'If volume changes, the object looks like it is inflating or shrinking rather than squashing.'
+      },
+      {
+        id: 'b-2',
+        term: 'Key Frames vs. In-Betweens',
+        category: 'Bonus Concept',
+        definition: 'In Pose-to-Pose animation, Key Frames are the major storytelling poses drawn first; In-Betweens are the transitional frames drawn afterward to connect them.',
+        example: 'Drawing a character crouched (Key 1) and at the peak of a jump (Key 2), then filling the mid-air frames between them.',
+        rule: 'Lead animators draw Key Frames; assistant animators often draw the In-Betweens.'
+      },
+      {
+        id: 'b-3',
+        term: 'Twinning',
+        category: 'Bonus Concept',
+        definition: 'A common mistake in Solid Drawing where the left and right sides of a character’s pose are perfectly symmetrical mirrors of each other.',
+        example: 'A character standing with both arms raised at the exact same angle and both feet pointing identically.',
+        rule: 'Avoid twinning by offsetting limbs, tilting shoulders, and shifting weight to one leg for a natural 3D pose.'
+      },
+      {
+        id: 'b-4',
+        term: 'Follow Through vs. Secondary Action',
+        category: 'Bonus Concept',
+        definition: 'Follow Through is passive physics (loose parts continuing to move after stopping), while Secondary Action is an intentional extra gesture supporting the main action.',
+        example: 'Follow Through: hair whipping forward when stopping. Secondary Action: whistling happily while walking.',
+        rule: 'Ask: "Is it caused by momentum/physics (Follow Through) or by character choice/behavior (Secondary Action)?"'
+      }
+    ];
+
+    // 15 Practice Quiz Questions
+    const QUIZ_BANK = [
+      {
+        id: 1,
+        type: 'Key Rule',
+        prompt: 'What is the most important rule to maintain when applying Squash and Stretch to an object?',
+        options: [
+          'The object’s volume must remain constant.',
+          'The object must always move in a straight line.',
+          'The object should stretch only when it stops moving.',
+          'The object must change color on impact.'
+        ],
+        answer: 0,
+        explanation: 'In Squash and Stretch, preserving constant volume ensures the object feels flexible and weighty rather than shrinking or growing.'
+      },
+      {
+        id: 2,
+        type: 'Scenario',
+        prompt: 'Before leaping over a wall, a character bends their knees low and pulls their arms back. Which principle is this?',
+        options: ['Anticipation', 'Follow Through', 'Slow Out', 'Secondary Action'],
+        answer: 0,
+        explanation: 'Anticipation prepares the audience for a major action—usually by moving briefly in the opposite direction to build energy.'
+      },
+      {
+        id: 3,
+        type: 'Scenario',
+        prompt: 'A hero sprints across a rooftop and skids to a sudden stop, while their long scarf whips forward before settling. Which principle is demonstrated?',
+        options: ['Follow Through & Overlapping Action', 'Secondary Action', 'Anticipation', 'Staging'],
+        answer: 0,
+        explanation: 'Nothing stops all at once! Loose parts like scarves, capes, and hair continue moving due to momentum—this is Follow Through.'
+      },
+      {
+        id: 4,
+        type: 'Definition',
+        prompt: 'Which principle refers to the number of frames or drawings used for an action, controlling its speed and weight?',
+        options: ['Timing', 'Arcs', 'Staging', 'Straight Ahead Action'],
+        answer: 0,
+        explanation: 'Timing is determined by the number of frames: more frames make an action slower/heavier, while fewer frames make it faster/lighter.'
+      },
+      {
+        id: 5,
+        type: 'Workflow',
+        prompt: 'Which animation method is best suited for unpredictable, fluid elements like flickering fire, splashing water, or smoke?',
+        options: ['Straight Ahead Action', 'Pose to Pose', 'Solid Drawing', 'Staging'],
+        answer: 0,
+        explanation: 'Straight Ahead Action draws frame-by-frame sequentially, creating spontaneous, fluid energy ideal for fire, water, and explosions.'
+      },
+      {
+        id: 6,
+        type: 'Definition',
+        prompt: 'How do animators achieve "Slow In and Slow Out" (Ease In / Ease Out)?',
+        options: [
+          'Place more frames near the start and end of an action, and fewer in the middle.',
+          'Space every frame at an exact, equal distance apart.',
+          'Remove all key frames and only draw in-betweens.',
+          'Use fewer frames at the start and end, and more in the middle.'
+        ],
+        answer: 0,
+        explanation: 'Clustering more drawings at the beginning and end of a motion makes an object accelerate smoothly and decelerate naturally.'
+      },
+      {
+        id: 7,
+        type: 'Scenario',
+        prompt: 'A character is walking briskly down the street (main action) while happily whistling and swinging their arms. The whistling and arm-swinging are examples of:',
+        options: ['Secondary Action', 'Follow Through', 'Anticipation', 'Exaggeration'],
+        answer: 0,
+        explanation: 'Secondary Action adds deliberate supporting gestures that enrich the main action without distracting from it.'
+      },
+      {
+        id: 8,
+        type: 'Tricky Distinction',
+        prompt: 'In Solid Drawing, what is "Twinning" and why should animators avoid it?',
+        options: [
+          'Perfectly symmetrical left-and-right poses that make a character look stiff and flat.',
+          'Drawing two characters with the same color palette.',
+          'Using two key frames instead of one.',
+          'Animating at 24 frames per second instead of 12.'
+        ],
+        answer: 0,
+        explanation: 'Twinning occurs when both sides of a character mirror each other identically, destroying natural 3D weight and balance.'
+      },
+      {
+        id: 9,
+        type: 'Tricky Distinction',
+        prompt: 'Which statement about the principle of "Appeal" is TRUE?',
+        options: [
+          'Appeal applies to villains and monsters too—it means charisma and engaging design, not just cuteness.',
+          'Appeal only applies to cute, round protagonist characters.',
+          'Appeal means making every character look as photorealistic as possible.',
+          'Appeal is only about lighting and camera angles.'
+        ],
+        answer: 0,
+        explanation: 'Appeal is like an actor’s charisma. Iconic villains have high appeal through bold shapes, clear silhouettes, and strong personality.'
+      },
+      {
+        id: 10,
+        type: 'Definition',
+        prompt: 'Presenting an idea so that it is completely and unmistakably clear—using framing, lighting, and silhouettes—is called:',
+        options: ['Staging', 'Solid Drawing', 'Appeal', 'Timing'],
+        answer: 0,
+        explanation: 'Staging directs the viewer’s eye straight to the most important action in the scene and removes visual clutter.'
+      },
+      {
+        id: 11,
+        type: 'Physics',
+        prompt: 'Why do most natural human and animal movements follow curved trajectories rather than straight lines?',
+        options: [
+          'Living joints rotate like hinges, creating natural Arcs.',
+          'Straight lines require too many frames to draw.',
+          'Arcs are only used for cartoon comedy.',
+          'Gravity only works on curved lines.'
+        ],
+        answer: 0,
+        explanation: 'Arcs give animation natural, organic flow because biological joints pivot in curves; straight lines feel rigid and robotic.'
+      },
+      {
+        id: 12,
+        type: 'Scenario',
+        prompt: 'An animator draws the starting pose, the mid-air peak pose, and the landing pose first, then fills in the frames between them. Which method is this?',
+        options: ['Pose to Pose', 'Straight Ahead Action', 'Overlapping Action', 'Exaggeration'],
+        answer: 0,
+        explanation: 'Pose to Pose plans out the Key Poses first and fills in the In-Betweens afterward, offering strong control over timing and composition.'
+      },
+      {
+        id: 13,
+        type: 'Scenario',
+        prompt: 'When a character sees a ghost, their jaw drops to the floor and their eyes pop wide open for comedic impact. Which principle is being used?',
+        options: ['Exaggeration', 'Solid Drawing', 'Slow In and Slow Out', 'Timing'],
+        answer: 0,
+        explanation: 'Exaggeration pushes poses and expressions beyond strict realism so the emotion reads clearly and dynamically.'
+      },
+      {
+        id: 14,
+        type: 'Tricky Distinction',
+        prompt: 'How does "Timing" differ from "Slow In and Slow Out"?',
+        options: [
+          'Timing is the total number of frames for an action; Slow In/Out is how those frames are spaced for acceleration.',
+          'Timing only applies to 3D animation; Slow In/Out only applies to 2D.',
+          'They are the exact same principle with different names.',
+          'Slow In/Out controls character design; Timing controls lighting.'
+        ],
+        answer: 0,
+        explanation: 'Timing sets the overall duration/speed (total frames), while Slow In and Slow Out controls the spacing (acceleration and deceleration).'
+      },
+      {
+        id: 15,
+        type: 'Physics',
+        prompt: 'If you animate a heavy bowling ball falling vs. a light ping-pong ball bouncing, how should their Timing compare?',
+        options: [
+          'The heavy bowling ball uses more frames (slower/heavier); the light ball uses fewer frames (faster/snappier).',
+          'Both should use the exact same number of frames.',
+          'The heavy bowling ball should use fewer frames to look heavier.',
+          'Timing does not affect perceived weight.'
+        ],
+        answer: 0,
+        explanation: 'More frames convey greater weight and slower motion, while fewer frames convey lightness and quickness.'
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    let activeTab = 'study';
+    let studyCategory = 'All';
+    let reviewedIds = new Set(JSON.parse(localStorage.getItem('animprep_reviewed') || '[]'));
+
+    // Modal state
+    let modalPrincipleId = null;
+    let modalWithPrinciple = true;
+    let modalSlowMo = false;
+    let modalTimeOffset = 0;
+
+    // Flashcard state
+    let fcStatus = JSON.parse(localStorage.getItem('animprep_fc_status') || '{}'); // { id: 'mastered' | 'review' }
+    let fcDeck = [...FLASHCARDS_DATA];
+    let fcFilter = 'all';
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcSwapped = false; // false = Term -> Def, true = Def -> Term
+
+    // Quiz state
+    let quizLength = 10;
+    let quizInstant = true;
+    let quizQuestions = [];
+    let quizCurrentIdx = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizAnswered = false;
+    let quizHistory = []; // { q, selectedIdx, isCorrect }
+
+    function saveReviewed() {
+      localStorage.setItem('animprep_reviewed', JSON.stringify([...reviewedIds]));
+      updateGlobalProgress();
+    }
+
+    function saveFcStatus() {
+      localStorage.setItem('animprep_fc_status', JSON.stringify(fcStatus));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function updateGlobalProgress() {
+      const count = reviewedIds.size;
+      document.querySelectorAll('.reviewed-count').forEach(el => (el.textContent = count));
+      const bar = document.getElementById('header-progress-bar');
+      if (bar) bar.style.width = `${(count / 12) * 100}%`;
+    }
+
+    /* =========================================================================
+       3. NAVIGATION
+       ========================================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      ['study', 'flashcards', 'quiz', 'cheatsheet'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.classList.add('bg-white', 'text-brandIndigo', 'shadow-sm');
+          btn.classList.remove('text-slateMuted', 'hover:text-ink');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('bg-white', 'text-brandIndigo', 'shadow-sm');
+          btn.classList.add('text-slateMuted', 'hover:text-ink');
+        }
+      });
+      if (tab === 'flashcards') renderFlashcardView();
+      if (tab === 'cheatsheet') renderCheatSheet();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       4. SECTION 1: STUDY GUIDE & MODAL
+       ========================================================================= */
+    function setStudyCategory(cat) {
+      studyCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-brandIndigo', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'text-slateMuted', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('bg-brandIndigo', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slateMuted', 'hover:bg-slate-200');
+        }
+      });
+      renderStudyGrid();
+    }
+
+    function resetStudyFilters() {
+      document.getElementById('study-search').value = '';
+      setStudyCategory('All');
+    }
+
+    function toggleReviewed(id, e) {
+      if (e) e.stopPropagation();
+      if (reviewedIds.has(id)) {
+        reviewedIds.delete(id);
+        showToast('Removed from Reviewed');
+      } else {
+        reviewedIds.add(id);
+        showToast('Marked as Reviewed!');
+      }
+      saveReviewed();
+      renderStudyGrid();
+      if (modalPrincipleId === id) updateModalReviewButton();
+    }
+
+    function renderStudyGrid() {
+      const grid = document.getElementById('study-grid');
+      const empty = document.getElementById('study-empty');
+      const query = (document.getElementById('study-search').value || '').toLowerCase().trim();
+
+      const filtered = PRINCIPLES.filter(p => {
+        const matchesCat = studyCategory === 'All' || p.category === studyCategory;
+        const matchesQuery =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.tagline.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map(p => {
+          const isRev = reviewedIds.has(p.id);
+          const catColor =
+            p.category === 'Physics & Motion'
+              ? 'bg-indigo-50 text-brandIndigo'
+              : p.category === 'Timing & Workflow'
+              ? 'bg-amber-50 text-amber-700'
+              : 'bg-rose-50 text-brandCoral';
+          return `
+            <article onclick="openStudyModal(${p.id})" class="group bg-white rounded-3xl border ${isRev ? 'border-emerald-200' : 'border-slate-200/80'} shadow-soft hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 p-4 flex flex-col cursor-pointer">
+              <!-- Top Row: Badge + Category + Check -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-ink font-display font-extrabold text-xs">${p.num}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${catColor}">${p.category}</span>
+                </div>
+                <button
+                  onclick="toggleReviewed(${p.id}, event)"
+                  title="${isRev ? 'Reviewed' : 'Mark as Reviewed'}"
+                  class="w-7 h-7 rounded-full flex items-center justify-center border transition ${isRev ? 'bg-brandEmerald border-brandEmerald text-white' : 'bg-white border-slate-200 text-slate-300 hover:border-brandEmerald hover:text-brandEmerald'}"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </button>
+              </div>
+
+              <!-- Live Canvas Preview -->
+              <div class="w-full h-36 rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden mb-3.5 relative">
+                <canvas data-principle="${p.id}" class="principle-card-canvas w-full h-full block"></canvas>
+              </div>
+
+              <!-- Text -->
+              <div class="flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-display font-extrabold text-base sm:text-lg text-ink group-hover:text-brandIndigo transition leading-snug mb-1">
+                    ${p.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+                    ${p.tagline}
+                  </p>
+                </div>
+                <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brandIndigo">
+                  <span>Inspect Live Demo</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openStudyModal(id) {
+      modalPrincipleId = id;
+      modalWithPrinciple = true;
+      modalSlowMo = false;
+      modalTimeOffset = performance.now();
+      populateModal();
+      document.getElementById('study-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStudyModal() {
+      modalPrincipleId = null;
+      document.getElementById('study-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'study-modal') closeStudyModal();
+    }
+
+    function navigateModal(dir) {
+      if (!modalPrincipleId) return;
+      let nextId = modalPrincipleId + dir;
+      if (nextId < 1) nextId = 12;
+      if (nextId > 12) nextId = 1;
+      modalPrincipleId = nextId;
+      modalWithPrinciple = true;
+      modalTimeOffset = performance.now();
+      populateModal();
+    }
+
+    function populateModal() {
+      const p = PRINCIPLES.find(item => item.id === modalPrincipleId);
+      if (!p) return;
+      document.getElementById('modal-num').textContent = p.num;
+      document.getElementById('modal-cat').textContent = p.category;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-tagline').textContent = p.tagline;
+      document.getElementById('modal-simple').textContent = p.simple;
+      document.getElementById('modal-example').textContent = p.example;
+      document.getElementById('modal-tip').textContent = p.tip;
+      updateModalToggleUI(p);
+      updateModalReviewButton();
+    }
+
+    function updateModalToggleUI(p) {
+      const badge = document.getElementById('modal-canvas-badge');
+      const label = document.getElementById('modal-toggle-label');
+      const slowBtn = document.getElementById('modal-slowmo-btn');
+      if (modalWithPrinciple) {
+        badge.textContent = p.toggleOn;
+        badge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-brandIndigo/90 text-white text-[11px] font-bold shadow-sm';
+        label.textContent = `Switch to: ${p.toggleOff}`;
+      } else {
+        badge.textContent = p.toggleOff;
+        badge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-brandCoral/90 text-white text-[11px] font-bold shadow-sm';
+        label.textContent = `Switch to: ${p.toggleOn}`;
+      }
+      slowBtn.textContent = modalSlowMo ? 'Slow-Mo: ON (0.35x)' : 'Slow-Mo: OFF';
+      slowBtn.className = modalSlowMo
+        ? 'px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-xs font-bold text-amber-800 transition'
+        : 'px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-bold text-ink transition';
+    }
+
+    function toggleModalPrinciple() {
+      modalWithPrinciple = !modalWithPrinciple;
+      modalTimeOffset = performance.now();
+      const p = PRINCIPLES.find(item => item.id === modalPrincipleId);
+      if (p) updateModalToggleUI(p);
+    }
+
+    function toggleModalSlowMo() {
+      modalSlowMo = !modalSlowMo;
+      const p = PRINCIPLES.find(item => item.id === modalPrincipleId);
+      if (p) updateModalToggleUI(p);
+    }
+
+    function replayModalDemo() {
+      modalTimeOffset = performance.now();
+    }
+
+    function toggleReviewedFromModal() {
+      if (modalPrincipleId) toggleReviewed(modalPrincipleId);
+    }
+
+    function updateModalReviewButton() {
+      const btn = document.getElementById('modal-review-btn');
+      const isRev = reviewedIds.has(modalPrincipleId);
+      if (isRev) {
+        btn.className = 'px-5 py-2 rounded-xl bg-brandEmerald text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5';
+        btn.innerHTML = '✓ Reviewed';
+      } else {
+        btn.className = 'px-5 py-2 rounded-xl bg-emerald-50 hover:bg-brandEmerald hover:text-white text-brandEmerald border border-emerald-200 text-xs sm:text-sm font-bold transition flex items-center gap-1.5';
+        btn.innerHTML = 'Mark as Reviewed';
+      }
+    }
+
+    /* =========================================================================
+       5. SECTION 2: INTERACTIVE FLASHCARDS
+       ========================================================================= */
+    function getFilteredFlashcards() {
+      return fcDeck.filter(card => {
+        const st = fcStatus[card.id];
+        if (fcFilter === 'review') return st === 'review';
+        if (fcFilter === 'mastered') return st === 'mastered';
+        return true;
+      });
+    }
+
+    function setFlashcardFilter(filter) {
+      fcFilter = filter;
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcardView();
+    }
+
+    function toggleFlashcardSwap() {
+      fcSwapped = !fcSwapped;
+      fcFlipped = false;
+      document.getElementById('swap-label').textContent = fcSwapped ? 'Def → Term' : 'Term → Def';
+      renderFlashcardView();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcardView();
+      showToast('Deck shuffled!');
+    }
+
+    function flipCurrentCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card-inner').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      fcIndex = (fcIndex + 1) % list.length;
+      fcFlipped = false;
+      renderFlashcardView();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      fcIndex = (fcIndex - 1 + list.length) % list.length;
+      fcFlipped = false;
+      renderFlashcardView();
+    }
+
+    function rateFlashcard(rating) {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      const card = list[fcIndex];
+      fcStatus[card.id] = rating;
+      saveFcStatus();
+      showToast(rating === 'mastered' ? 'Marked as Mastered!' : 'Added to Needs Review');
+      fcFlipped = false;
+      // Advance smoothly
+      const newList = getFilteredFlashcards();
+      if (fcIndex >= newList.length) fcIndex = 0;
+      else if (fcFilter === 'all') fcIndex = (fcIndex + 1) % newList.length;
+      renderFlashcardView();
+    }
+
+    function resetFlashcardProgress() {
+      fcStatus = {};
+      saveFcStatus();
+      fcFilter = 'all';
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcardView();
+      showToast('Flashcard progress reset');
+    }
+
+    function renderFlashcardView() {
+      // Update counts & mastery bar
+      let masteredCount = 0;
+      let reviewCount = 0;
+      FLASHCARDS_DATA.forEach(c => {
+        if (fcStatus[c.id] === 'mastered') masteredCount++;
+        if (fcStatus[c.id] === 'review') reviewCount++;
+      });
+      document.getElementById('fc-count-mastered').textContent = masteredCount;
+      document.getElementById('fc-count-review').textContent = reviewCount;
+      const pct = Math.round((masteredCount / FLASHCARDS_DATA.length) * 100);
+      document.getElementById('fc-mastery-pct').textContent = `${pct}%`;
+      document.getElementById('fc-mastery-bar').style.width = `${pct}%`;
+
+      // Style filter buttons
+      ['all', 'review', 'mastered'].forEach(f => {
+        const btn = document.getElementById(`fc-filter-${f}`);
+        if (f === fcFilter) {
+          btn.classList.add('bg-brandIndigo', 'text-white');
+          btn.classList.remove('bg-slate-100', 'text-slateMuted', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('bg-brandIndigo', 'text-white');
+          btn.classList.add('bg-slate-100', 'text-slateMuted', 'hover:bg-slate-200');
+        }
+      });
+
+      const list = getFilteredFlashcards();
+      const stage = document.getElementById('fc-stage');
+      const empty = document.getElementById('fc-empty');
+
+      if (list.length === 0) {
+        stage.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      stage.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      if (fcIndex >= list.length) fcIndex = 0;
+      const card = list[fcIndex];
+
+      document.getElementById('fc-card-inner').classList.toggle('is-flipped', fcFlipped);
+      document.getElementById('fc-card-counter').textContent = `${fcIndex + 1} / ${list.length}`;
+      document.getElementById('fc-front-badge').textContent = card.category;
+
+      const statusPill = document.getElementById('fc-status-pill');
+      const st = fcStatus[card.id];
+      if (st === 'mastered') {
+        statusPill.textContent = '✓ Mastered';
+        statusPill.className = 'px-2.5 py-0.5 rounded-full bg-emerald-50 text-brandEmerald font-bold';
+      } else if (st === 'review') {
+        statusPill.textContent = '• Needs Review';
+        statusPill.className = 'px-2.5 py-0.5 rounded-full bg-rose-50 text-brandCoral font-bold';
+      } else {
+        statusPill.textContent = 'Unrated';
+        statusPill.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 font-semibold';
+      }
+
+      if (!fcSwapped) {
+        document.getElementById('fc-front-kicker').textContent = 'Term / Principle';
+        document.getElementById('fc-front-text').textContent = card.term;
+        document.getElementById('fc-front-text').className = 'font-display font-extrabold text-2xl sm:text-3xl text-ink leading-snug';
+        document.getElementById('fc-back-badge').textContent = card.term;
+        document.getElementById('fc-back-main').textContent = card.definition;
+      } else {
+        document.getElementById('fc-front-kicker').textContent = 'Identify This Principle';
+        document.getElementById('fc-front-text').textContent = card.definition;
+        document.getElementById('fc-front-text').className = 'font-sans font-semibold text-base sm:text-lg text-ink leading-relaxed';
+        document.getElementById('fc-back-badge').textContent = 'Correct Term';
+        document.getElementById('fc-back-main').textContent = card.term;
+      }
+      document.getElementById('fc-back-example').textContent = card.example;
+      document.getElementById('fc-back-rule').textContent = card.rule;
+    }
+
+    /* =========================================================================
+       6. SECTION 3: PRACTICE QUIZ
+       ========================================================================= */
+    function selectQuizLength(len) {
+      quizLength = len;
+      [5, 10, 15].forEach(n => {
+        const btn = document.getElementById(`qlen-${n}`);
+        if (n === len) {
+          btn.classList.add('border-brandIndigo', 'bg-indigo-50/60');
+          btn.classList.remove('border-slate-200', 'hover:border-slate-300');
+        } else {
+          btn.classList.remove('border-brandIndigo', 'bg-indigo-50/60');
+          btn.classList.add('border-slate-200', 'hover:border-slate-300');
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz(customQuestionList = null) {
+      quizInstant = document.getElementById('quiz-instant-toggle').checked;
+      const source = customQuestionList ? customQuestionList : shuffleArray(QUIZ_BANK).slice(0, quizLength);
+
+      // Randomize option order for each question
+      quizQuestions = source.map(q => {
+        const indexedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+        const shuffledOpts = shuffleArray(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions: shuffledOpts,
+          correctIdx: shuffledOpts.findIndex(o => o.isCorrect)
+        };
+      });
+
+      quizCurrentIdx = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizHistory = [];
+
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizCurrentIdx];
+      document.getElementById('q-current-num').textContent = quizCurrentIdx + 1;
+      document.getElementById('q-total-num').textContent = quizQuestions.length;
+      document.getElementById('q-score').textContent = quizScore;
+      document.getElementById('q-streak').textContent = quizStreak;
+      document.getElementById('q-progress-bar').style.width = `${((quizCurrentIdx + 1) / quizQuestions.length) * 100}%`;
+
+      document.getElementById('q-type-badge').textContent = q.type;
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      const expBox = document.getElementById('q-explanation-box');
+      expBox.classList.add('hidden');
+      const nextBtn = document.getElementById('q-next-btn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = quizCurrentIdx === quizQuestions.length - 1 ? 'View Results →' : 'Next Question →';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('q-options').innerHTML = q.shuffledOptions
+        .map(
+          (opt, idx) => `
+          <button
+            onclick="selectQuizOption(${idx})"
+            id="q-opt-${idx}"
+            class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-brandIndigo hover:bg-indigo-50/40 transition flex items-start gap-3.5 group"
+          >
+            <span class="w-7 h-7 rounded-lg bg-slate-100 group-hover:bg-brandIndigo group-hover:text-white text-ink font-display font-bold text-xs flex items-center justify-center shrink-0 transition">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium text-ink leading-snug pt-0.5">${opt.text}</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function selectQuizOption(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizQuestions[quizCurrentIdx];
+      const isCorrect = idx === q.correctIdx;
+
+      if (isCorrect) {
+        quizScore++;
+        quizStreak++;
+      } else {
+        quizStreak = 0;
+      }
+
+      quizHistory.push({ q, selectedIdx: idx, isCorrect });
+      document.getElementById('q-score').textContent = quizScore;
+      document.getElementById('q-streak').textContent = quizStreak;
+
+      if (quizInstant) {
+        // Highlight options
+        q.shuffledOptions.forEach((_, i) => {
+          const btn = document.getElementById(`q-opt-${i}`);
+          btn.disabled = true;
+          btn.classList.remove('hover:border-brandIndigo', 'hover:bg-indigo-50/40');
+          if (i === q.correctIdx) {
+            btn.classList.add('border-brandEmerald', 'bg-emerald-50');
+          } else if (i === idx && !isCorrect) {
+            btn.classList.add('border-brandCoral', 'bg-rose-50');
+          } else {
+            btn.classList.add('opacity-60');
+          }
+        });
+
+        const expBox = document.getElementById('q-explanation-box');
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+        if (isCorrect) {
+          expBox.classList.add('bg-emerald-50', 'border-emerald-200');
+          document.getElementById('q-explanation-title').textContent = '✓ Correct!';
+          document.getElementById('q-explanation-title').className = 'font-bold text-emerald-800 mb-1';
+        } else {
+          expBox.classList.add('bg-rose-50', 'border-rose-200');
+          document.getElementById('q-explanation-title').textContent = '✕ Not quite!';
+          document.getElementById('q-explanation-title').className = 'font-bold text-rose-800 mb-1';
+        }
+        document.getElementById('q-explanation-text').textContent = q.explanation;
+        document.getElementById('q-next-btn').classList.remove('hidden');
+      } else {
+        // Non-instant mode: brief highlight then auto-advance
+        const btn = document.getElementById(`q-opt-${idx}`);
+        btn.classList.add('border-brandIndigo', 'bg-indigo-50');
+        setTimeout(() => nextQuizQuestion(), 300);
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (quizCurrentIdx < quizQuestions.length - 1) {
+        quizCurrentIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-results').classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore / total) * 100);
+      document.getElementById('result-pct').textContent = `${pct}%`;
+      document.getElementById('result-fraction').textContent = `${quizScore} / ${total}`;
+
+      // Animate SVG ring
+      const circumference = 326.7;
+      const ring = document.getElementById('result-ring');
+      ring.style.strokeDashoffset = circumference;
+      ring.style.stroke = pct >= 80 ? '#10B981' : pct >= 50 ? '#4F46E5' : '#FF5A5F';
+      setTimeout(() => {
+        ring.style.strokeDashoffset = circumference - (pct / 100) * circumference;
+      }, 60);
+
+      // Rank badge
+      let rank = 'Junior In-Betweener';
+      let headline = 'Keep practicing—you’re building momentum!';
+      if (pct === 100) {
+        rank = 'Disney Master Animator';
+        headline = 'Flawless Score! You know these inside out.';
+      } else if (pct >= 80) {
+        rank = 'Lead Key Animator';
+        headline = 'Awesome work! You’re exam-ready.';
+      } else if (pct >= 60) {
+        rank = 'Clean-Up Artist';
+        headline = 'Solid foundation! Review the missed items below.';
+      }
+      document.getElementById('result-rank-badge').textContent = rank;
+      document.getElementById('result-headline').textContent = headline;
+
+      const missed = quizHistory.filter(h => !h.isCorrect);
+      const retryBtn = document.getElementById('btn-retry-missed');
+      if (missed.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Retry Missed (${missed.length})`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      document.getElementById('result-breakdown').innerHTML = quizHistory
+        .map((item, idx) => {
+          const chosenText = item.q.shuffledOptions[item.selectedIdx].text;
+          const correctText = item.q.shuffledOptions[item.q.correctIdx].text;
+          return `
+            <div class="p-4 rounded-2xl border ${item.isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'}">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <p class="font-semibold text-sm text-ink">${idx + 1}. ${item.q.prompt}</p>
+                <span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-full ${item.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  ${item.isCorrect ? 'Correct' : 'Missed'}
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mb-1"><strong>Your answer:</strong> ${chosenText}</p>
+              ${!item.isCorrect ? `<p class="text-xs text-emerald-800 font-semibold mb-1"><strong>Correct answer:</strong> ${correctText}</p>` : ''}
+              <p class="text-xs text-slateMuted mt-1.5 pt-1.5 border-t border-slate-200/60">${item.q.explanation}</p>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function retryMissedQuestions() {
+      const missedOriginal = quizHistory.filter(h => !h.isCorrect).map(h => QUIZ_BANK.find(q => q.id === h.q.id));
+      if (missedOriginal.length > 0) startQuiz(missedOriginal);
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       7. SECTION 4: CHEAT SHEET
+       ========================================================================= */
+    function renderCheatSheet() {
+      const container = document.getElementById('cheatsheet-categories');
+      const groups = [
+        { name: 'Physics & Motion', color: 'text-brandIndigo', bg: 'bg-indigo-50', border: 'border-indigo-100' },
+        { name: 'Timing & Workflow', color: 'text-amber-700', bg: 'bg-amber-50', border: 'border-amber-100' },
+        { name: 'Design & Presentation', color: 'text-brandCoral', bg: 'bg-rose-50', border: 'border-rose-100' }
+      ];
+
+      container.innerHTML = groups
+        .map(g => {
+          const items = PRINCIPLES.filter(p => p.category === g.name);
+          return `
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-soft p-5 space-y-4 print-break-inside-avoid">
+              <div class="inline-block px-3 py-1 rounded-full ${g.bg} ${g.color} font-display font-bold text-xs">
+                ${g.name}
+              </div>
+              <div class="space-y-3">
+                ${items
+                  .map(
+                    p => `
+                  <div class="p-3 rounded-2xl bg-slate-50/80 border ${g.border}">
+                    <div class="flex items-center gap-2 mb-1">
+                      <span class="text-[11px] font-extrabold text-slate-400">${p.num}</span>
+                      <h4 class="font-display font-bold text-sm text-ink">${p.title}</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${p.tagline}</p>
+                    <p class="text-[11px] text-slateMuted mt-1.5 pt-1.5 border-t border-slate-200/60"><strong>Key:</strong> ${p.tip}</p>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /* =========================================================================
+       8. LIVE 60FPS CANVAS ANIMATIONS FOR ALL 12 PRINCIPLES
+       ========================================================================= */
+    function drawPrincipleDemo(ctx, w, h, id, tSec, withPrinciple) {
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle studio grid background
+      ctx.strokeStyle = '#F1F5F9';
+      ctx.lineWidth = 1;
+      const step = 24;
+      ctx.beginPath();
+      for (let x = step; x < w; x += step) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      for (let y = step; y < h; y += step) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+      }
+      ctx.stroke();
+
+      const floorY = h * 0.82;
+
+      switch (id) {
+        case 1: {
+          // 1. SQUASH AND STRETCH
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.15, floorY);
+          ctx.lineTo(w * 0.85, floorY);
+          ctx.stroke();
+
+          const cycle = (tSec * 1.15) % 1; // 0..1
+          // Parabolic bounce
+          const bounce = 4 * cycle * (1 - cycle); // 0 at impact, 1 at peak
+          const r = Math.min(w, h) * 0.13;
+          let sx = 1,
+            sy = 1;
+          if (withPrinciple) {
+            if (bounce < 0.14) {
+              // Squash on impact (constant volume: sx * sy = 1)
+              const k = 1 - bounce / 0.14;
+              sy = 1 - 0.36 * k;
+              sx = 1 / sy;
+            } else {
+              // Stretch when moving fast
+              const speed = Math.abs(1 - 2 * cycle);
+              sy = 1 + 0.25 * speed;
+              sx = 1 / sy;
+            }
+          }
+          const y = floorY - r * sy - bounce * (h * 0.48);
+
+          // Shadow
+          ctx.fillStyle = 'rgba(30,41,59,0.12)';
+          ctx.beginPath();
+          ctx.ellipse(w / 2, floorY + 2, r * (1.1 - bounce * 0.45) * sx, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Ball
+          ctx.save();
+          ctx.translate(w / 2, y);
+          ctx.scale(sx, sy);
+          ctx.fillStyle = '#4F46E5';
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          // Highlight
+          ctx.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx.beginPath();
+          ctx.arc(-r * 0.3, -r * 0.3, r * 0.25, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          break;
+        }
+
+        case 2: {
+          // 2. ANTICIPATION
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.15, floorY);
+          ctx.lineTo(w * 0.85, floorY);
+          ctx.stroke();
+
+          const cycle = (tSec * 0.65) % 1;
+          const size = Math.min(w, h) * 0.2;
+          let y = floorY - size / 2;
+          let sx = 1,
+            sy = 1,
+            rot = 0;
+
+          if (withPrinciple) {
+            if (cycle < 0.28) {
+              // Crouch & lean back (Anticipation!)
+              const p = Math.sin((cycle / 0.28) * Math.PI * 0.5);
+              sy = 1 - 0.32 * p;
+              sx = 1 + 0.26 * p;
+              rot = -0.14 * p;
+              y = floorY - (size * sy) / 2;
+            } else if (cycle < 0.72) {
+              // High Leap
+              const j = (cycle - 0.28) / 0.44;
+              const arc = Math.sin(j * Math.PI);
+              y = floorY - size / 2 - arc * (h * 0.44);
+              sy = 1 + 0.18 * Math.abs(Math.cos(j * Math.PI));
+              sx = 1 / sy;
+              rot = 0.08 * Math.cos(j * Math.PI);
+            } else {
+              // Settle
+              const s = (cycle - 0.72) / 0.28;
+              const damp = Math.sin(s * Math.PI) * (1 - s);
+              sy = 1 - 0.2 * damp;
+              sx = 1 + 0.15 * damp;
+              y = floorY - (size * sy) / 2;
+            }
+          } else {
+            // Instant stiff jump
+            if (cycle > 0.28 && cycle < 0.72) {
+              const j = (cycle - 0.28) / 0.44;
+              y = floorY - size / 2 - Math.sin(j * Math.PI) * (h * 0.44);
+            }
+          }
+
+          ctx.save();
+          ctx.translate(w / 2, y);
+          ctx.rotate(rot);
+          ctx.scale(sx, sy);
+          ctx.fillStyle = '#FF5A5F';
+          roundRect(ctx, -size / 2, -size / 2, size, size, 8);
+          ctx.fill();
+          // Eyes
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(-size * 0.18, -size * 0.1, 3.2, 0, Math.PI * 2);
+          ctx.arc(size * 0.18, -size * 0.1, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          break;
+        }
+
+        case 3: {
+          // 3. STAGING
+          const bounce = Math.abs(Math.sin(tSec * 3.5)) * 14;
+          if (withPrinciple) {
+            // Dimmed background
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(0, 0, w, h);
+
+            // Spotlight cone
+            const grad = ctx.createRadialGradient(w / 2, h * 0.55, 8, w / 2, h * 0.55, w * 0.35);
+            grad.addColorStop(0, 'rgba(254, 243, 199, 0.95)');
+            grad.addColorStop(1, 'rgba(30, 41, 59, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(w * 0.38, 0);
+            ctx.lineTo(w * 0.62, 0);
+            ctx.lineTo(w * 0.8, h);
+            ctx.lineTo(w * 0.2, h);
+            ctx.closePath();
+            ctx.fill();
+
+            // Clear dark silhouette character in center
+            ctx.fillStyle = '#0F172A';
+            ctx.beginPath();
+            ctx.arc(w / 2, h * 0.52 - bounce, 14, 0, Math.PI * 2);
+            ctx.fill();
+            roundRect(ctx, w / 2 - 12, h * 0.64 - bounce, 24, 24, 8);
+            ctx.fill();
+          } else {
+            // Cluttered messy scene
+            const colors = ['#F59E0B', '#10B981', '#EC4899', '#3B82F6', '#8B5CF6'];
+            for (let i = 0; i < 10; i++) {
+              ctx.fillStyle = colors[i % colors.length];
+              const bx = ((i * 53 + tSec * 30 * (i % 2 ? 1 : -1)) % w + w) % w;
+              const by = ((i * 37) % (h * 0.7)) + h * 0.15;
+              ctx.beginPath();
+              ctx.arc(bx, by, 14, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            // Main character lost in clutter
+            ctx.fillStyle = '#4F46E5';
+            ctx.beginPath();
+            ctx.arc(w / 2, h * 0.52 - bounce, 14, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          break;
+        }
+
+        case 4: {
+          // 4. STRAIGHT AHEAD & POSE TO POSE
+          const cycle = (tSec * 0.55) % 1;
+          if (withPrinciple) {
+            // Pose to Pose: 3 key poses appear first, then in-betweens fill in
+            const keys = [w * 0.18, w * 0.5, w * 0.82];
+            const inbs = [w * 0.28, w * 0.39, w * 0.61, w * 0.72];
+
+            // Draw Keys
+            keys.forEach((kx, idx) => {
+              const show = cycle > idx * 0.12;
+              if (show) {
+                ctx.fillStyle = '#4F46E5';
+                ctx.beginPath();
+                ctx.arc(kx, h * 0.52 - (idx === 1 ? 22 : 0), 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 9px Inter';
+                ctx.textAlign = 'center';
+                ctx.fillText(`K${idx + 1}`, kx, h * 0.55 - (idx === 1 ? 22 : 0));
+              }
+            });
+
+            // Fill In-Betweens after 0.45
+            if (cycle > 0.45) {
+              inbs.forEach((ix, idx) => {
+                if (cycle > 0.48 + idx * 0.08) {
+                  const arch = idx === 0 || idx === 3 ? 11 : 19;
+                  ctx.fillStyle = 'rgba(79, 70, 229, 0.35)';
+                  ctx.beginPath();
+                  ctx.arc(ix, h * 0.52 - arch, 9, 0, Math.PI * 2);
+                  ctx.fill();
+                }
+              });
+            }
+          } else {
+            // Straight Ahead: fluid flame-like sequential trail
+            for (let i = 0; i < 8; i++) {
+              const p = ((tSec * 1.4 - i * 0.08) % 1 + 1) % 1;
+              const x = w * 0.15 + p * (w * 0.7);
+              const y = h * 0.52 + Math.sin(p * Math.PI * 3 + i * 0.4) * 20;
+              ctx.fillStyle = `rgba(255, 90, 95, ${1 - i * 0.11})`;
+              ctx.beginPath();
+              ctx.arc(x, y, 11 - i * 0.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          break;
+        }
+
+        case 5: {
+          // 5. FOLLOW THROUGH & OVERLAPPING ACTION
+          const cycle = (tSec * 0.7) % 1;
+          // Move from left to right and stop abruptly at cycle = 0.45
+          let x;
+          let whip = 0;
+          if (cycle < 0.45) {
+            const p = cycle / 0.45;
+            x = w * 0.22 + (1 - Math.pow(1 - p, 2)) * (w * 0.52);
+            whip = -22 * Math.sin(p * Math.PI); // Drag behind
+          } else {
+            x = w * 0.74;
+            const settle = (cycle - 0.45) / 0.55;
+            // Damped spring overshoot forward!
+            whip = Math.sin(settle * Math.PI * 3.5) * Math.exp(-settle * 3.8) * 32;
+          }
+
+          const baseY = h * 0.65;
+          // Draw 4-segment antenna/tail
+          ctx.strokeStyle = '#10B981';
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x, baseY - 14);
+          const lag = withPrinciple ? whip : 0;
+          ctx.quadraticCurveTo(x + lag * 0.5, baseY - 36, x + lag, baseY - 56);
+          ctx.stroke();
+
+          // Tip dot
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.arc(x + lag, baseY - 56, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Character Block
+          ctx.fillStyle = '#1E293B';
+          roundRect(ctx, x - 16, baseY - 16, 32, 32, 8);
+          ctx.fill();
+          break;
+        }
+
+        case 6: {
+          // 6. SLOW IN AND SLOW OUT
+          const cycle = (tSec * 0.65) % 1;
+          const pingPong = cycle < 0.5 ? cycle * 2 : (1 - cycle) * 2;
+          const eased = 0.5 - 0.5 * Math.cos(pingPong * Math.PI);
+
+          const startX = w * 0.14;
+          const endX = w * 0.86;
+
+          // Track 1 (Top: Linear)
+          const y1 = h * 0.34;
+          ctx.strokeStyle = '#E2E8F0';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(startX, y1);
+          ctx.lineTo(endX, y1);
+          ctx.stroke();
+          // Linear ticks
+          for (let i = 0; i <= 8; i++) {
+            const tx = startX + (i / 8) * (endX - startX);
+            ctx.beginPath();
+            ctx.moveTo(tx, y1 - 4);
+            ctx.lineTo(tx, y1 + 4);
+            ctx.stroke();
+          }
+
+          // Track 2 (Bottom: Slow In & Out)
+          const y2 = h * 0.68;
+          ctx.beginPath();
+          ctx.moveTo(startX, y2);
+          ctx.lineTo(endX, y2);
+          ctx.stroke();
+          for (let i = 0; i <= 8; i++) {
+            const te = 0.5 - 0.5 * Math.cos((i / 8) * Math.PI);
+            const tx = startX + te * (endX - startX);
+            ctx.beginPath();
+            ctx.moveTo(tx, y2 - 4);
+            ctx.lineTo(tx, y2 + 4);
+            ctx.stroke();
+          }
+
+          // Top Ball (Linear)
+          ctx.fillStyle = '#94A3B8';
+          ctx.beginPath();
+          ctx.arc(startX + pingPong * (endX - startX), y1, 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Bottom Ball (Eased if withPrinciple, else Linear)
+          const bottomProgress = withPrinciple ? eased : pingPong;
+          ctx.fillStyle = '#4F46E5';
+          ctx.beginPath();
+          ctx.arc(startX + bottomProgress * (endX - startX), y2, 11, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+
+        case 7: {
+          // 7. ARCS
+          const cycle = (tSec * 0.8) % 1;
+          const p = cycle < 0.5 ? cycle * 2 : (1 - cycle) * 2;
+          const startX = w * 0.16;
+          const endX = w * 0.84;
+          const x = startX + p * (endX - startX);
+          let y;
+
+          // Dotted path
+          ctx.save();
+          ctx.setLineDash([4, 5]);
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (withPrinciple) {
+            for (let i = 0; i <= 20; i++) {
+              const t = i / 20;
+              const px = startX + t * (endX - startX);
+              const py = h * 0.72 - Math.sin(t * Math.PI) * (h * 0.45);
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            y = h * 0.72 - Math.sin(p * Math.PI) * (h * 0.45);
+          } else {
+            ctx.moveTo(startX, h * 0.72);
+            ctx.lineTo(w * 0.5, h * 0.27);
+            ctx.lineTo(endX, h * 0.72);
+            y = p < 0.5 ? h * 0.72 - (p * 2) * (h * 0.45) : h * 0.27 + ((p - 0.5) * 2) * (h * 0.45);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = withPrinciple ? '#10B981' : '#FF5A5F';
+          ctx.beginPath();
+          ctx.arc(x, y, 12, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+
+        case 8: {
+          // 8. SECONDARY ACTION
+          const bounce = Math.abs(Math.sin(tSec * 4));
+          const cx = w / 2;
+          const cy = h * 0.64 - bounce * 16;
+
+          // Body (Main Action: Cheerful Bounce)
+          ctx.fillStyle = '#4F46E5';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (withPrinciple) {
+            // Secondary Action 1: Bobbing Hat with slight lag
+            const hatLag = Math.abs(Math.sin(tSec * 4 - 0.5)) * 10;
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath();
+            ctx.moveTo(cx - 14, cy - 16 - hatLag * 0.5);
+            ctx.lineTo(cx, cy - 34 - hatLag);
+            ctx.lineTo(cx + 14, cy - 16 - hatLag * 0.5);
+            ctx.closePath();
+            ctx.fill();
+
+            // Secondary Action 2: Swinging Happy Arms
+            const armWave = Math.sin(tSec * 8) * 10;
+            ctx.strokeStyle = '#4F46E5';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 16, cy);
+            ctx.lineTo(cx - 28, cy - 6 + armWave);
+            ctx.moveTo(cx + 16, cy);
+            ctx.lineTo(cx + 28, cy - 6 - armWave);
+            ctx.stroke();
+
+            // Secondary Action 3: Blinking Eyes
+            const blink = Math.sin(tSec * 2.5) > 0.92;
+            ctx.fillStyle = '#FFFFFF';
+            if (blink) {
+              ctx.fillRect(cx - 8, cy - 4, 5, 2);
+              ctx.fillRect(cx + 3, cy - 4, 5, 2);
+            } else {
+              ctx.beginPath();
+              ctx.arc(cx - 6, cy - 3, 2.8, 0, Math.PI * 2);
+              ctx.arc(cx + 6, cy - 3, 2.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          break;
+        }
+
+        case 9: {
+          // 9. TIMING (Fast/Light vs Slow/Heavy)
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.1, floorY);
+          ctx.lineTo(w * 0.9, floorY);
+          ctx.stroke();
+
+          // Left: Fast/Light (12 frames)
+          const fastCycle = (tSec * 1.8) % 1;
+          const fastY = floorY - 12 - 4 * fastCycle * (1 - fastCycle) * (h * 0.48);
+          ctx.fillStyle = '#F59E0B';
+          ctx.beginPath();
+          ctx.arc(w * 0.32, fastY, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Right: Slow/Heavy (40 frames) if withPrinciple, else same speed
+          const slowSpeed = withPrinciple ? 0.55 : 1.8;
+          const slowCycle = (tSec * slowSpeed) % 1;
+          const slowY = floorY - 18 - 4 * slowCycle * (1 - slowCycle) * (h * 0.48);
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.arc(w * 0.68, slowY, 18, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Frame labels
+          ctx.fillStyle = '#64748B';
+          ctx.font = 'bold 10px Inter';
+          ctx.textAlign = 'center';
+          ctx.fillText('12f (Light)', w * 0.32, h * 0.95);
+          ctx.fillText(withPrinciple ? '40f (Heavy)' : '12f (Same)', w * 0.68, h * 0.95);
+          break;
+        }
+
+        case 10: {
+          // 10. EXAGGERATION
+          const shock = Math.max(0, Math.sin(tSec * 2.4)); // 0..1
+          const cx = w / 2;
+          const cy = h * 0.5;
+          const r = Math.min(w, h) * 0.22;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          const stretchY = withPrinciple ? 1 + shock * 0.35 : 1 + shock * 0.04;
+          const squashX = withPrinciple ? 1 - shock * 0.15 : 1;
+          ctx.scale(squashX, stretchY);
+
+          // Face
+          ctx.fillStyle = '#FDE047';
+          ctx.strokeStyle = '#EAB308';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Eyes popping
+          const eyeR = withPrinciple ? 4 + shock * 6 : 4 + shock * 1;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(-r * 0.35, -r * 0.2, eyeR, 0, Math.PI * 2);
+          ctx.arc(r * 0.35, -r * 0.2, eyeR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.arc(-r * 0.35, -r * 0.2, 2.5, 0, Math.PI * 2);
+          ctx.arc(r * 0.35, -r * 0.2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Jaw drop mouth
+          const mouthH = withPrinciple ? 4 + shock * 18 : 4 + shock * 3;
+          ctx.fillStyle = '#1E293B';
+          ctx.beginPath();
+          ctx.ellipse(0, r * 0.35, 6 + shock * 3, mouthH, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          break;
+        }
+
+        case 11: {
+          // 11. SOLID DRAWING (3D Rotating Cube vs Flat 2D Square)
+          const cx = w / 2;
+          const cy = h * 0.5;
+          const s = Math.min(w, h) * 0.22;
+
+          if (withPrinciple) {
+            const angleY = tSec * 1.1;
+            const angleX = 0.45;
+            const verts = [
+              [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+              [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+            ].map(([x, y, z]) => {
+              // Rotate Y
+              const x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+              const z1 = x * Math.sin(angleY) + z * Math.cos(angleY);
+              // Rotate X
+              const y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+              const z2 = y * Math.sin(angleX) + z1 * Math.cos(angleX);
+              const scale = 3.2 / (3.2 - z2 * 0.45);
+              return [cx + x1 * s * scale, cy + y2 * s * scale];
+            });
+
+            const edges = [
+              [0,1],[1,2],[2,3],[3,0],
+              [4,5],[5,6],[6,7],[7,4],
+              [0,4],[1,5],[2,6],[3,7]
+            ];
+            ctx.strokeStyle = '#4F46E5';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            edges.forEach(([a, b]) => {
+              ctx.moveTo(verts[a][0], verts[a][1]);
+              ctx.lineTo(verts[b][0], verts[b][1]);
+            });
+            ctx.stroke();
+
+            // Subtle fill on front face
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.12)';
+            ctx.beginPath();
+            ctx.moveTo(verts[4][0], verts[4][1]);
+            ctx.lineTo(verts[5][0], verts[5][1]);
+            ctx.lineTo(verts[6][0], verts[6][1]);
+            ctx.lineTo(verts[7][0], verts[7][1]);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            // Flat 2D Square
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 2.5;
+            ctx.fillRect(cx - s, cy - s, s * 2, s * 2);
+            ctx.strokeRect(cx - s, cy - s, s * 2, s * 2);
+          }
+          break;
+        }
+
+        case 12: {
+          // 12. APPEAL (3 Expressive Shape Personalities vs Plain Boxes)
+          const cy = h * 0.56;
+          const bob1 = Math.sin(tSec * 3.5) * 5;
+          const bob2 = Math.sin(tSec * 3.5 + 1.2) * 4;
+          const bob3 = Math.sin(tSec * 3.5 + 2.4) * 5;
+          const blink = Math.sin(tSec * 2.2) > 0.92;
+
+          if (withPrinciple) {
+            // 1. Friendly Circle (Emerald)
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.arc(w * 0.25, cy + bob1, 18, 0, Math.PI * 2);
+            ctx.fill();
+            drawCuteEyes(ctx, w * 0.25, cy + bob1 - 2, blink);
+
+            // 2. Sturdy Square (Indigo)
+            ctx.fillStyle = '#4F46E5';
+            roundRect(ctx, w * 0.5 - 17, cy - 18 + bob2, 34, 36, 7);
+            ctx.fill();
+            drawCuteEyes(ctx, w * 0.5, cy - 3 + bob2, blink);
+
+            // 3. Dynamic Triangle Villain/Hero (Coral)
+            ctx.fillStyle = '#FF5A5F';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.75, cy - 22 + bob3);
+            ctx.lineTo(w * 0.75 + 20, cy + 16 + bob3);
+            ctx.lineTo(w * 0.75 - 20, cy + 16 + bob3);
+            ctx.closePath();
+            ctx.fill();
+            drawCuteEyes(ctx, w * 0.75, cy + 2 + bob3, blink);
+          } else {
+            // Generic plain gray rectangles
+            ctx.fillStyle = '#94A3B8';
+            [0.25, 0.5, 0.75].forEach(pos => {
+              ctx.fillRect(w * pos - 14, cy - 16, 28, 32);
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    function drawCuteEyes(ctx, x, y, blink) {
+      ctx.fillStyle = '#FFFFFF';
+      if (blink) {
+        ctx.fillRect(x - 7, y, 4, 1.8);
+        ctx.fillRect(x + 3, y, 4, 1.8);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x - 5, y, 2.6, 0, Math.PI * 2);
+        ctx.arc(x + 5, y, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // Single 60fps Master Animation Loop
+    function animationLoop(now) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 1. Render Study Guide Card Canvases (only when Study tab is active & modal is closed)
+      if (activeTab === 'study' && !modalPrincipleId) {
+        document.querySelectorAll('.principle-card-canvas').forEach(canvas => {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          if (rect.bottom < -50 || rect.top > window.innerHeight + 50) return; // Skip offscreen
+          const targetW = Math.round(rect.width * dpr);
+          const targetH = Math.round(rect.height * dpr);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const id = parseInt(canvas.dataset.principle, 10);
+          drawPrincipleDemo(ctx, rect.width, rect.height, id, now / 1000, true);
+          ctx.restore();
+        });
+      }
+
+      // 2. Render Modal Canvas if open
+      if (modalPrincipleId) {
+        const mCanvas = document.getElementById('modal-canvas');
+        const rect = mCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const targetW = Math.round(rect.width * dpr);
+          const targetH = Math.round(rect.height * dpr);
+          if (mCanvas.width !== targetW || mCanvas.height !== targetH) {
+            mCanvas.width = targetW;
+            mCanvas.height = targetH;
+          }
+          const ctx = mCanvas.getContext('2d');
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const speed = modalSlowMo ? 0.35 : 1.0;
+          const elapsed = ((now - modalTimeOffset) / 1000) * speed;
+          drawPrincipleDemo(ctx, rect.width, rect.height, modalPrincipleId, elapsed, modalWithPrinciple);
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    /* =========================================================================
+       9. KEYBOARD SHORTCUTS & INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('keydown', e => {
+      // Ignore if typing in search input
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+      if (modalPrincipleId) {
+        if (e.key === 'Escape') closeStudyModal();
+        if (e.key === 'ArrowRight') navigateModal(1);
+        if (e.key === 'ArrowLeft') navigateModal(-1);
+        return;
+      }
+
+      if (activeTab === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCurrentCard();
+        } else if (e.key === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGlobalProgress();
+      setStudyCategory('All');
+      selectQuizLength(10);
+      switchTab('study');
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>
